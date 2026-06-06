@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Genre Classifier</title>
+    <!-- Load Google Fonts for Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Load ONNX Runtime Web from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="app-layout">
+            <div class="app-left-pane">
+                <h1>Music Genre Classifier</h1>
+
+                <div class="dropzone" id="dropzone">
+                    <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                        style="color: var(--text-muted); margin: 0 auto;">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                    </svg>
+                    <p id="file-info">Drag and drop audio file here or click to select</p>
+                    <input type="file" id="fileInput" class="file-input" accept="audio/*">
+                </div>
+
+                <button class="btn" id="uploadBtn" disabled>Classify Genre</button>
+                <div class="status-msg" id="statusMsg">Initializing AI model...</div>
+            </div>
+
+            <div class="app-right-pane">
+                <div class="model-selector-container">
+                    <label class="section-label">Select AI Model(s)</label>
+                    <div class="model-cards">
+                        <div class="model-card active" data-model="mgc_model_jamendo.onnx">
+                            <div class="model-card-title">MTG-Jamendo Model</div>
+                            <p class="model-card-desc">Trained on diverse independent tracks from <a
+                                    href="https://www.jamendo.com/" target="_blank"
+                                    rel="noopener noreferrer">www.jamendo.com</a></p>
+                        </div>
+                        <div class="model-card" data-model="mgc_model_gtzan.onnx">
+                            <div class="model-card-title">GTZAN Model</div>
+                            <p class="model-card-desc">Trained on the classic 1,000-track academic benchmark from <a
+                                    href="https://www.kaggle.com/datasets/andradaolteanu/gtzan-dataset-music-genre-classification"
+                                    target="_blank" rel="noopener noreferrer">Kaggle</a></p>
+                        </div>
+                    </div>
+                    <p class="subtitle">AI models run directly in your browser</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="results" id="results">
+            <div class="results-columns" id="resultsColumns"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
